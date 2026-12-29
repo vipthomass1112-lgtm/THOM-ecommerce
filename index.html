@@ -56,9 +56,8 @@ h3{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em}.cnt{di
 label{display:block;font-weight:500;margin-bottom:20px}
 input,textarea{display:block;width:100%;margin-top:8px;min-height:56px;padding:14px 18px;font:17px "Inter Tight",Arial,sans-serif;color:#fff;background:#070708;border:1px solid #4a4e56;border-radius:16px}
 textarea{min-height:130px;resize:vertical}.form .btn{width:100%}
-#msg{margin-top:26px;border:1px solid var(--acc);border-radius:16px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
-#send{display:grid;gap:12px;margin-top:16px}#note{color:var(--soft);margin-top:12px;font-size:16px}
-#ways{text-align:center;font-weight:500;margin-top:16px}#ways a{display:inline-block;padding:8px 14px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0}.fino{color:#92969e;font-size:14px;text-align:center;margin-top:14px}.btn:disabled{opacity:.6;cursor:wait}
+#note{text-align:center}#note:not(:empty){margin-top:16px}#note.ok{margin:0;font-size:22px;padding:20px 0}
 [hidden]{display:none!important}
 footer{text-align:center;color:#92969e;font-size:14px;padding-block:20px 48px}footer p{max-width:80ch;margin:0 auto 18px}
 @media(max-width:760px){.cnt{font-size:26px;gap:10px}.cnt strong{font-size:16px;padding:6px 13px}.proj{grid-template-columns:1fr}.proj video{aspect-ratio:72/94;height:auto}.say{grid-template-columns:1fr}.acts .btn{width:100%}}
@@ -99,37 +98,38 @@ footer{text-align:center;color:#92969e;font-size:14px;padding-block:20px 48px}fo
 
 <section id="contacto">
 <h2>Hablemos de <em>tu empresa</em></h2>
-<p class="sub">Cuéntame qué tienes hoy y qué quieres mejorar.</p><div id="ways"></div>
+<p class="sub">Cuéntame qué tienes hoy y qué quieres mejorar.</p>
 <div class="box form">
 <form id="form">
-<label for="f-nom">Tu nombre<input id="f-nom" required autocomplete="name"></label>
-<label for="f-tel">Teléfono o correo para responderte<input id="f-tel" required></label>
-<label for="f-msg">Tu mensaje<textarea id="f-msg" required></textarea></label>
-<button class="btn">Preparar mensaje</button>
+<label for="f-nom">Tu nombre<input id="f-nom" name="Nombre" required autocomplete="name"></label>
+<label for="f-emp">Tu empresa (opcional)<input id="f-emp" name="Empresa" autocomplete="organization"></label>
+<label for="f-cor">Tu correo<input id="f-cor" name="email" type="email" required autocomplete="email"></label>
+<label for="f-tel">Tu teléfono o WhatsApp (opcional)<input id="f-tel" name="Teléfono" type="tel" autocomplete="tel"></label>
+<label for="f-msg">Cuéntame de tu empresa<textarea id="f-msg" name="Mensaje" required></textarea></label>
+<input id="f-web" class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" id="enviar">Enviar mensaje</button>
+<p class="fino">Tu mensaje me llega por correo a través de FormSubmit.</p>
 </form>
-<div id="done" hidden><div id="msg"></div><div id="send"></div><p id="note" role="status"></p></div>
+<p id="note" role="status"></p>
 </div>
 </section>
 </main>
 <footer><p>Las visitas se comparan con el periodo anterior. Algunos periodos coinciden en parte, por lo que las cifras no se suman. Montos en la moneda de la tienda. Cada negocio es distinto y estos resultados no garantizan otros iguales.</p>THOM ecommerce, marketing digital estratégico</footer>
 <script>
 {
-// DATOS DE CONTACTO: complétalos aquí. WhatsApp con código de país y solo números.
-const CONTACTO={whatsapp:'',correo:''};
+// Código que entrega FormSubmit al confirmar el correo. Los mensajes llegan a ese correo sin mostrarlo aquí.
+const FORMSUBMIT='';
 const $=i=>document.getElementById(i);
-const link=(href,t,c)=>{const a=document.createElement('a');a.href=href;a.textContent=t;if(c)a.className=c;return a};
-if(CONTACTO.whatsapp)$('ways').append(link('https://wa.me/'+CONTACTO.whatsapp,'WhatsApp: +'+CONTACTO.whatsapp));
-if(CONTACTO.correo)$('ways').append(link('mailto:'+CONTACTO.correo,CONTACTO.correo));
-$('form').addEventListener('submit',e=>{e.preventDefault();
-const g=i=>$(i).value.trim(),t=`Hola, Thomas. Soy ${g('f-nom')}.\n${g('f-msg')}\nPuedes responderme en: ${g('f-tel')}`,s=$('send');
-$('msg').textContent=t;s.textContent='';
-if(CONTACTO.whatsapp)s.append(link(`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(t)}`,'Enviar por WhatsApp','btn'));
-if(CONTACTO.correo)s.append(link(`mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Consulta desde el sitio web')}&body=${encodeURIComponent(t)}`,'Enviar por correo','btn'));
-const b=document.createElement('button');b.className='btn';b.textContent='Copiar mensaje';
-b.addEventListener('click',()=>navigator.clipboard.writeText(t).then(()=>$('note').textContent='Mensaje copiado.',()=>$('note').textContent='No se pudo copiar. Selecciona el texto y cópialo.'));s.append(b);
-$('note').textContent=CONTACTO.whatsapp||CONTACTO.correo?'Tu mensaje está listo. Falta enviarlo.':'Tu mensaje está listo, pero aún no se ha enviado: este sitio todavía no tiene un canal de contacto conectado.';
-$('done').hidden=false;$('done').scrollIntoView({block:'nearest'})});
-
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+const f=e.target,b=$('enviar'),n=$('note');if(b.disabled)return;
+b.disabled=true;b.textContent='Enviando…';n.textContent='';
+try{
+const d=Object.fromEntries(new FormData(f));
+const r=await fetch('https://formsubmit.co/ajax/'+FORMSUBMIT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo mensaje de '+d.Nombre+' desde THOM ecommerce',_template:'table'})});
+const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message);
+f.reset();f.hidden=true;n.textContent='Gracias, tu mensaje fue enviado. Te responderé pronto.';n.className='ok'
+}catch(err){n.textContent='No se pudo enviar tu mensaje. Lo que escribiste sigue aquí: inténtalo de nuevo en unos minutos.';n.className=''}
+b.disabled=false;b.textContent='Enviar mensaje'});
 $('checks').innerHTML=['Menú por secciones, del sándwich a los postres','Precios a la vista en cada producto','Botón de WhatsApp siempre visible','Colores y logo propios del local'].map(t=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t}</li>`).join('');
 // Carrusel: avanza solo hacia un lado y vuelve a empezar sin saltos.
 const rail=$('rail'),cards=[...rail.children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
