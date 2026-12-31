@@ -26,7 +26,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
 h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-align:center;text-wrap:balance}
 h1{font-size:clamp(42px,6.4vw,78px);max-width:14ch;margin-inline:auto}h2{font-size:clamp(36px,4.8vw,56px)}
 em{font:italic 400 1.08em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:var(--acc)}
-.sub{text-align:center;color:var(--soft);max-width:56ch;margin:18px auto 0}
+.sub{text-align:center;text-wrap:balance;color:var(--soft);max-width:56ch;margin:18px auto 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px;border:0;border-radius:99px;font:600 18px "Inter Tight",Arial,sans-serif;text-decoration:none;cursor:pointer;color:#06121d;background:linear-gradient(#c3e3ff,#74b6f2);box-shadow:0 10px 36px -12px #74b6f2}
 .btn:hover{background:#fff}.btn.alt{background:none;box-shadow:inset 0 0 0 1px #4a4e56;color:#fff}.btn.alt:hover{background:#1b1d21}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -59,7 +59,7 @@ h3{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em}.cnt{di
 .planes{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:44px auto 0}
 .plan{display:flex;flex-direction:column;padding:clamp(26px,3.6vw,42px)}
 .plan.pro{border-color:var(--acc);background:linear-gradient(#13283b,var(--card) 60%)}
-.precio{color:var(--soft);margin-top:14px;font-size:17px}.precio strong{display:block;color:#fff;font-size:clamp(42px,4.8vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+.para{color:var(--soft);font-size:17px;line-height:1.45;margin-top:8px}.lista b{font-weight:600;color:#fff}.precio{color:var(--soft);margin-top:14px;font-size:17px}.precio strong{display:block;color:#fff;font-size:clamp(42px,4.8vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
 .lista{margin:26px 0 34px}.lista li{display:grid;grid-template-columns:22px 1fr;gap:12px;margin-top:14px;color:#dfe1e5;line-height:1.45}.lista svg{width:22px;height:22px;margin-top:2px;color:var(--acc)}
 .plan .btn{margin-top:auto}
 .form{max-width:640px;margin:40px auto 0;padding:clamp(24px,4vw,40px)}
@@ -110,12 +110,12 @@ footer{text-align:center;color:#92969e;font-size:14px;padding-block:20px 48px}fo
 
 <section id="planes">
 <h2>Qué trae tu <em>sitio web</em></h2>
-<p class="sub">Todo lo que tu negocio necesita para atender y vender en internet.</p>
+<p class="sub">Todo lo que necesitas para mostrar tu negocio, atender y vender en internet.</p>
 <ul class="trae" id="trae"></ul>
 <h2 class="h2b">Elige tu <em>plan</em></h2>
 <div class="planes">
-<div class="box plan"><h3>Plan Básico</h3><p class="precio"><strong>$39.990</strong> pesos chilenos</p><ul class="lista" id="basico"></ul><a class="btn alt" href="#contacto" data-plan="Básico">Quiero el plan Básico</a></div>
-<div class="box plan pro"><h3>Plan Pro</h3><p class="precio"><strong>$59.990</strong> pesos chilenos</p><ul class="lista" id="pro"></ul><a class="btn" href="#contacto" data-plan="Pro">Quiero el plan Pro</a></div>
+<div class="box plan"><h3>Plan Básico</h3><p class="para">Para tener tu negocio en internet, listo para atender clientes.</p><p class="precio"><strong>$39.990</strong> pesos chilenos</p><ul class="lista" id="basico"></ul><a class="btn alt" href="#contacto" data-plan="Básico">Quiero el plan Básico</a></div>
+<div class="box plan pro"><h3>Plan Pro</h3><p class="para">Para seguir mejorando tu página con mi acompañamiento.</p><p class="precio"><strong>$59.990</strong> pesos chilenos</p><ul class="lista" id="pro"></ul><a class="btn" href="#contacto" data-plan="Pro">Quiero el plan Pro</a></div>
 </div>
 </section>
 
@@ -157,13 +157,14 @@ const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,lista=(i,a
 lista('checks',['Menú por secciones, del sándwich a los postres','Precios a la vista en cada producto','Botón de WhatsApp siempre visible','Colores y logo propios del local']);
 $('trae').innerHTML=[
 ['Dominio personalizado por 1 año','Tu propia dirección en internet, con el nombre de tu negocio.','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
-['El sitio web que tu negocio necesita','Diseñado según lo que vendes y lo que quieres lograr.','<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/>'],
-['Agentes de WhatsApp','Responden a tus clientes por WhatsApp, aunque estés ocupado.','<path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.600 19z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/>'],
-['Enlaces a tus redes sociales','Tus clientes pasan de tu sitio a tus redes con un toque.','<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>'],
-['Mensajes automáticos','Respuestas automáticas en la red social que elijas.','<path d="M13 3L5 13.500h6L10.500 21 19 10.500h-6z"/>']
+['El sitio web que tu negocio necesita','Diseñado según lo que ofreces y lo que quieres lograr.','<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/>'],
+['Agentes de WhatsApp','Atienden a tus clientes por WhatsApp cuando tú no puedes responder.','<path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.600 19z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/>'],
+['Enlaces a tus redes sociales','Tus clientes llegan a tus redes desde tu sitio con un solo toque.','<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>'],
+['Mensajes automáticos','Respuestas inmediatas en la red social que elijas.','<path d="M13 3L5 13.500h6L10.500 21 19 10.500h-6z"/>']
 ].map(x=>`<li>${ico(x[2])}<b>${x[0]}</b><p>${x[1]}</p></li>`).join('');
-lista('basico',['Dominio personalizado por 1 año','Sitio web para tu negocio','Agentes de WhatsApp','Enlaces a tus redes sociales','Mensajes automáticos en la red que elijas']);
-lista('pro',['<b>Todo lo del plan Básico</b>','Seguimiento de tu página durante 2 meses','Los cambios que necesites en ese tiempo','Un análisis de lo que podría potenciar tu negocio','Contacto directo conmigo para resolver dudas, el tiempo que quieras','1 llamada agendada']);
+const BASE=['Dominio personalizado por 1 año','Sitio web a la medida de tu negocio','Agentes de WhatsApp que atienden a tus clientes','Enlaces directos a tus redes sociales','Mensajes automáticos en la red social que elijas'];
+lista('basico',BASE);
+lista('pro',[...BASE,...['Seguimiento de tu página durante 2 meses','Cambios en tu página durante el seguimiento, según lo que necesites','Análisis con oportunidades para potenciar tu negocio','Contacto directo conmigo para resolver tus dudas, por el tiempo que quieras','1 llamada agendada para conversar sobre tu negocio'].map(t=>`<b>${t}</b>`)]);
 for(const a of document.querySelectorAll('[data-plan]'))a.addEventListener('click',()=>{const m=$('f-msg'),t=`Me interesa el plan ${a.dataset.plan}. `;if(!m.value.trim()||/^Me interesa el plan (Básico|Pro)\. ?$/.test(m.value))m.value=t});
 // Carrusel: avanza siempre hacia un lado, en bucle. Al tocarlo se detiene PAUSA milisegundos y sigue solo.
 const rail=$('rail'),cards=[...rail.children],VEL=45,PAUSA=3000;
