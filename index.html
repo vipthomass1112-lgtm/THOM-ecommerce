@@ -163,7 +163,7 @@ $('trae').innerHTML=[
 ['Mensajes automáticos','Respuestas automáticas en la red social que elijas.','<path d="M13 3L5 13.500h6L10.500 21 19 10.500h-6z"/>']
 ].map(x=>`<li>${ico(x[2])}<b>${x[0]}</b><p>${x[1]}</p></li>`).join('');
 lista('basico',['Dominio personalizado por 1 año','Sitio web para tu negocio','Agentes de WhatsApp','Enlaces a tus redes sociales','Mensajes automáticos en la red que elijas']);
-lista('pro',['<b>Todo lo del plan Básico</b>','Seguimiento de tu página durante 2 meses','Los cambios que necesites en ese tiempo','Un análisis de lo que podría potenciar tu negocio']);
+lista('pro',['<b>Todo lo del plan Básico</b>','Seguimiento de tu página durante 2 meses','Los cambios que necesites en ese tiempo','Un análisis de lo que podría potenciar tu negocio','Contacto directo conmigo para resolver dudas, el tiempo que quieras','1 llamada agendada']);
 for(const a of document.querySelectorAll('[data-plan]'))a.addEventListener('click',()=>{const m=$('f-msg'),t=`Me interesa el plan ${a.dataset.plan}. `;if(!m.value.trim()||/^Me interesa el plan (Básico|Pro)\. ?$/.test(m.value))m.value=t});
 // Carrusel: avanza siempre hacia un lado, en bucle. Al tocarlo se detiene PAUSA milisegundos y sigue solo.
 const rail=$('rail'),cards=[...rail.children],VEL=45,PAUSA=3000;
